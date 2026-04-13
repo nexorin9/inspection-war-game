@@ -1,0 +1,86 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Python (if any)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Go
+vendor/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage/
+*.cover
+
+# Node (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm/
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+data/*/
+!data/.gitkeep
+!data/*.example.json
+!data/*.example.yaml
+*.tmp
+*.temp
+temp/
+tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+inspection-war-game.exe
+inspection-war-game-web.exe
+web/dist/
+web/build/
+
+# Score/round metadata (do not publish)
+score.json
+rounds_log.tsv
+progress.txt
+
+# Misc
+*.bak
+*.backup

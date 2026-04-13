@@ -1,0 +1,131 @@
+{
+  "description": "科室与条款ID映射关系",
+  "version": "2022",
+  "department_clauses": [
+    {
+      "department": "医务科",
+      "department_code": "MED",
+      "responsibility": "医疗质量与安全",
+      "clause_ids": [
+        "2.1.1", "2.1.2", "2.1.3", "2.1.4",
+        "2.2.1", "2.2.2", "2.2.3", "2.2.4", "2.2.5",
+        "2.7.1", "2.7.2", "2.7.3"
+      ]
+    },
+    {
+      "department": "护理部",
+      "department_code": "NUR",
+      "responsibility": "护理管理与培训",
+      "clause_ids": [
+        "2.3.1", "2.3.2", "2.3.3"
+      ]
+    },
+    {
+      "department": "药剂科",
+      "department_code": "PHA",
+      "responsibility": "药事管理与合理用药",
+      "clause_ids": [
+        "2.4.1", "2.4.2", "2.4.3", "2.4.4"
+      ]
+    },
+    {
+      "department": "检验科",
+      "department_code": "LAB",
+      "responsibility": "临床检验与质量控制",
+      "clause_ids": [
+        "2.5.1", "2.5.2", "2.5.3"
+      ]
+    },
+    {
+      "department": "放射科",
+      "department_code": "RAD",
+      "responsibility": "医学影像管理与放射防护",
+      "clause_ids": [
+        "2.6.1", "2.6.2", "2.6.3"
+      ]
+    },
+    {
+      "department": "院感科",
+      "department_code": "INF",
+      "responsibility": "医院感染防控与管理",
+      "clause_ids": [
+        "2.8.1", "2.8.2", "2.8.3", "2.8.4"
+      ]
+    },
+    {
+      "department": "信息科",
+      "department_code": "IT",
+      "responsibility": "信息系统建设与网络安全管理",
+      "clause_ids": [
+        "3.5.1", "3.5.2", "3.5.3"
+      ]
+    },
+    {
+      "department": "人事科",
+      "department_code": "HR",
+      "responsibility": "人力资源配置与培训",
+      "clause_ids": [
+        "3.1.1", "3.1.2", "3.1.3"
+      ]
+    },
+    {
+      "department": "财务科",
+      "department_code": "FIN",
+      "responsibility": "财务管理与内部审计",
+      "clause_ids": [
+        "3.2.1", "3.2.2", "3.2.3"
+      ]
+    },
+    {
+      "department": "后勤保障部",
+      "department_code": "LOG",
+      "responsibility": "后勤服务与安全保障",
+      "clause_ids": [
+        "3.3.1", "3.3.2"
+      ]
+    },
+    {
+      "department": "设备科",
+      "department_code": "MED-EQ",
+      "responsibility": "医疗设备管理与维护",
+      "clause_ids": [
+        "3.4.1", "3.4.2", "3.4.3"
+      ]
+    },
+    {
+      "department": "院办",
+      "department_code": "ADMIN",
+      "responsibility": "行政综合管理与安全生产",
+      "clause_ids": [
+        "4.1.1", "4.1.2",
+        "4.2.1", "4.2.2",
+        "4.3.1", "4.3.2", "4.3.3",
+        "4.4.1"
+      ]
+    },
+    {
+      "department": "党办",
+      "department_code": "PARTY",
+      "responsibility": "党建与文化建设",
+      "clause_ids": [
+        "4.1.1", "4.1.2"
+      ]
+    },
+    {
+      "department": "急诊科",
+      "department_code": "ER",
+      "responsibility": "急诊急救与患者安全",
+      "clause_ids": [
+        "2.1.1", "2.1.2", "2.1.3", "2.1.4"
+      ]
+    },
+    {
+      "department": "手术室",
+      "department_code": "OR",
+      "responsibility": "手术安全与麻醉管理",
+      "clause_ids": [
+        "2.1.2", "2.4.4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# 评审检查场景沙盘推演器 - 配置文件
+# inspection-war-game config.yaml
+
+# 检查类型：等级评审 / 飞检
+inspection_type: "等级评审"
+
+# 时间限制（分钟）
+duration_minutes: 120
+
+# 随机种子（0表示随机）
+seed: 0
+
+# 优先科室列表（逗号分隔）
+priority_departments: "医务科,信息科,护理部,院感科"
+
+# 输出格式：text / json / html
+output_format: "text"
+
+# 日志级别：debug / info / warn / error
+log_level: "info"
+
+# Web服务端口
+port: 8080
+
+# 条款数据库路径
+clause_db_path: "data/clause_database.json"
+
+# 历史数据路径
+history_path: "data/simulated_history.json"
+
+# 科室映射路径
+department_mapping_path: "data/department_mapping.json"

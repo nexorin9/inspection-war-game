@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评审检查场景沙盘推演器</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>评审检查场景沙盘推演器</h1>
+            <p class="subtitle">以检查官视角模拟等级评审/飞检现场，生成最可能被遗漏的条款清单和优先整改建议</p>
+        </header>
+
+        <!-- 条款浏览区域 -->
+        <section class="section" id="clauses-section">
+            <div class="section-header">
+                <h2>条款浏览</h2>
+                <div class="filter-controls">
+                    <select id="chapter-filter">
+                        <option value="">全部章节</option>
+                        <option value="第一章">第一章 医院资质</option>
+                        <option value="第二章">第二章 医院管理</option>
+                        <option value="第三章">第三章 医疗质量管理</option>
+                        <option value="第四章">第四章 护理管理</option>
+                    </select>
+                    <select id="category-filter">
+                        <option value="">全部分类</option>
+                        <option value="医疗质量">医疗质量</option>
+                        <option value="安全管理">安全管理</option>
+                        <option value="护理管理">护理管理</option>
+                        <option value="药事管理">药事管理</option>
+                        <option value="设备管理">设备管理</option>
+                        <option value="院感管理">院感管理</option>
+                    </select>
+                    <label><input type="checkbox" id="core-filter"> 仅看核心条款</label>
+                </div>
+            </div>
+            <div class="clauses-table-container">
+                <table class="clauses-table" id="clauses-table">
+                    <thead>
+                        <tr>
+                            <th>条款ID</th>
+                            <th>条款名称</th>
+                            <th>类别</th>
+                            <th>章节</th>
+                            <th>风险等级</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clauses-tbody">
+                        <tr><td colspan="5" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 模拟配置区域 -->
+        <section class="section" id="simulate-section">
+            <h2>模拟检查配置</h2>
+            <div class="config-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inspection-type">检查类型</label>
+                        <select id="inspection-type">
+                            <option value="等级评审">等级评审</option>
+                            <option value="飞行检查">飞行检查</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">时间限制（分钟）</label>
+                        <input type="number" id="duration" value="120" min="30" max="480">
+                    </div>
+                    <div class="form-group">
+                        <label for="seed">随机种子</label>
+                        <input type="number" id="seed" value="42" min="0">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" id="start-simulate">开始模拟</button>
+                    <button class="btn btn-secondary" id="clear-results">清除结果</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果展示区域 -->
+        <section class="section" id="results-section" style="display: none;">
+            <h2>模拟结果</h2>
+
+            <!-- 统计摘要 -->
+            <div class="stats-summary" id="stats-summary">
+                <div class="stat-card stat-high">
+                    <div class="stat-value" id="high-risk-count">0</div>
+                    <div class="stat-label">高风险条款</div>
+                </div>
+                <div class="stat-card stat-medium">
+                    <div class="stat-value" id="medium-risk-count">0</div>
+                    <div class="stat-label">中风险条款</div>
+                </div>
+                <div class="stat-card stat-low">
+                    <div class="stat-value" id="low-risk-count">0</div>
+                    <div class="stat-label">低风险条款</div>
+                </div>
+                <div class="stat-card stat-pass">
+                    <div class="stat-value" id="predicted-pass">0%</div>
+                    <div class="stat-label">预测通过率</div>
+                </div>
+            </div>
+
+            <!-- 优先级排行榜 -->
+            <div class="ranking-section">
+                <h3>条款优先级排行榜</h3>
+                <div class="ranking-chart" id="ranking-chart">
+                    <canvas id="ranking-canvas"></canvas>
+                </div>
+                <div class="ranking-table-container">
+                    <table class="ranking-table" id="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>条款ID</th>
+                                <th>条款名称</th>
+                                <th>遗漏概率</th>
+                                <th>风险等级</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 优先整改清单 -->
+            <div class="remediation-section">
+                <h3>优先整改清单（TOP 10）</h3>
+                <div class="remediation-list" id="remediation-list">
+                </div>
+            </div>
+
+            <!-- 场景列表 -->
+            <div class="scenarios-section">
+                <h3>生成场景</h3>
+                <div class="scenarios-list" id="scenarios-list">
+                </div>
+            </div>
+
+            <!-- 导出按钮 -->
+            <div class="export-actions">
+                <button class="btn btn-export" id="export-html">导出HTML报告</button>
+                <button class="btn btn-export" id="export-json">导出JSON数据</button>
+            </div>
+        </section>
+
+        <!-- 使用引导 -->
+        <section class="section guide-section">
+            <h2>使用引导</h2>
+
+            <!-- 快速开始 -->
+            <div class="guide-block">
+                <h3>快速开始</h3>
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>选择检查类型</h4>
+                            <p><strong>等级评审</strong>：适用于三级/二级医院等级评审准备，全面检查医院各项条款</p>
+                            <p><strong>飞行检查</strong>：模拟不预告的突击检查，重点检查现场走访和人员访谈</p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>设置时间限制</h4>
+                            <p>根据演练需要设置模拟时长（30-480分钟），系统会根据时间自动分配检查场景数量</p>
+                            <p><em>提示：时间越短，遗漏风险越高，适合作为"最坏情况"演练</em></p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>点击开始模拟</h4>
+                            <p>系统将生成模拟检查场景，并计算各条款的遗漏概率评分</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结果解读 -->
+            <div class="guide-block">
+                <h3>结果解读</h3>
+
+                <div class="guide-subsection">
+                    <h4>📊 统计摘要卡片</h4>
+                    <ul class="guide-list">
+                        <li><span class="risk-badge risk-high">高风险</span>：遗漏概率 ≥ 0.7 的条款，需要优先整改</li>
+                        <li><span class="risk-badge risk-medium">中风险</span>：遗漏概率 0.4-0.7 的条款，需要关注</li>
+                        <li><span class="risk-badge risk-low">低风险</span>：遗漏概率 &lt; 0.4 的条款，暂时放心</li>
+                        <li><strong>预测通过率</strong>：基于历史通过率和条款遗漏概率计算的综合通过率</li>
+                    </ul>
+                </div>
+
+                <div class="guide-subsection">
+                    <h4>📋 条款优先级排行榜</h4>
+                    <ul class="guide-list">
+                        <li>按遗漏概率从高到低排序，越靠前越需要优先关注</li>
+                        <li><strong>排名</strong>：数值越小，风险越高</li>
+                        <li><strong>遗漏概率</strong>：0-1之间，越接近1越容易被遗漏</li>
+                        <li><strong>风险等级</strong>：【高风险】【中风险】【低风险】三级</li>
+                        <li>排行榜下方图表直观展示TOP 10条款的遗漏概率对比</li>
+                    </ul>
+                </div>
+
+                <div class="guide-subsection">
+                    <h4>🔧 优先整改清单（TOP 10）</h4>
+                    <ul class="guide-list">
+                        <li>系统自动筛选出最需要优先整改的10条条款</li>
+                        <li><strong>紧急优先</strong>：核心条款且遗漏概率高的条目</li>
+                        <li><strong>整改建议</strong>：针对该条款的整改方向提示</li>
+                        <li><strong>建议完成时间</strong>：高风险3个工作日、中风险7个工作日、低风险30个工作日</li>
+                    </ul>
+                </div>
+
+                <div class="guide-subsection">
+                    <h4>📑 生成场景说明</h4>
+                    <ul class="guide-list">
+                        <li><strong>文档审查</strong>：需要检查的制度文件、记录表单等</li>
+                        <li><strong>现场走访</strong>：需要实地检查的地点、设备、流程</li>
+                        <li><strong>人员访谈</strong>：需要访谈的对象和问题类型</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 导出功能 -->
+            <div class="guide-block">
+                <h3>导出报告</h3>
+                <div class="guide-export">
+                    <div class="export-item">
+                        <h4>导出HTML报告</h4>
+                        <p>生成自包含的HTML文件，包含所有统计图表和条款清单。可直接用浏览器打开，或通过邮件发送给科室负责人。</p>
+                        <code>点击"导出HTML报告"按钮即可下载</code>
+                    </div>
+                    <div class="export-item">
+                        <h4>导出JSON数据</h4>
+                        <p>导出结构化JSON数据，便于与其他系统对接或进行二次分析。</p>
+                        <code>点击"导出JSON数据"按钮即可下载</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 参数说明 -->
+            <div class="guide-block">
+                <h3>参数说明</h3>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th>参数</th>
+                            <th>说明</th>
+                            <th>取值范围</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>检查类型</td>
+                            <td>等级评审：全面检查；飞行检查：突击模拟</td>
+                            <td>等级评审 / 飞行检查</td>
+                        </tr>
+                        <tr>
+                            <td>时间限制</td>
+                            <td>模拟检查的可用时间（分钟）</td>
+                            <td>30 - 480</td>
+                        </tr>
+                        <tr>
+                            <td>随机种子</td>
+                            <td>相同种子产生相同结果，便于复现演练</td>
+                            <td>0 表示随机</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>评审检查场景沙盘推演器 | 仅供演练使用</p>
+        </footer>
+    </div>
+
+    <!-- 加载Ledger条目模板 -->
+    <template id="ledger-item-template">
+        <div class="ledger-item">
+            <div class="ledger-header">
+                <span class="ledger-rank"></span>
+                <span class="ledger-clause-id"></span>
+                <span class="ledger-clause-name"></span>
+                <span class="ledger-risk"></span>
+            </div>
+            <div class="ledger-body">
+                <div class="ledger-category"></div>
+                <div class="ledger-remediation"></div>
+            </div>
+        </div>
+    </template>
+
+    <script src="/static/app.js"></script>
+    <script src="/static/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+{
+  "description": "预定义典型场景模板 - 文档审查/现场/访谈各3个",
+  "version": "2022",
+  "scenario_templates": [
+    {
+      "id": "doc-review-level-1",
+      "name": "等级评审-文档审查场景A",
+      "type": "文档审查",
+      "description": "医务科迎检文档全面审查",
+      "estimated_duration_minutes": 45,
+      "target_departments": ["医务科", "医务部"],
+      "clause_categories": ["医疗质量", "患者安全"],
+      "key_documents": [
+        "医疗质量管理组织架构图",
+        "病历质量管理制度文件",
+        "医疗质量安全预警机制记录",
+        "单病种质量管理制度与执行记录",
+        "临床路径管理覆盖率统计"
+      ],
+      "check_points": [
+        "制度文件是否完整且现行有效",
+        "执行记录是否可追溯",
+        "数据统计是否准确",
+        "签字盖章是否齐全"
+      ]
+    },
+    {
+      "id": "doc-review-level-2",
+      "name": "等级评审-文档审查场景B",
+      "type": "文档审查",
+      "description": "护理部核心制度文档审查",
+      "estimated_duration_minutes": 40,
+      "target_departments": ["护理部"],
+      "clause_categories": ["护理管理"],
+      "key_documents": [
+        "护理组织管理体系文件",
+        "护理人员配置标准与实际配置表",
+        "护理核心制度（分级护理、查对、交接班等）",
+        "护理人员培训记录与考核材料"
+      ],
+      "check_points": [
+        "组织架构是否符合标准",
+        "人员配置是否达标",
+        "制度更新是否及时",
+        "培训是否按计划完成"
+      ]
+    },
+    {
+      "id": "doc-review-level-3",
+      "name": "等级评审-文档审查场景C",
+      "type": "文档审查",
+      "description": "药事管理文档专项审查",
+      "estimated_duration_minutes": 35,
+      "target_departments": ["药剂科"],
+      "clause_categories": ["药事管理"],
+      "key_documents": [
+        "药事管理组织架构与人员资质",
+        "处方点评记录与统计分析",
+        "抗菌药物分级管理制度与目录",
+        "麻醉药品和精神药品管理记录",
+        "药品不良反应监测报告"
+      ],
+      "check_points": [
+        "组织是否健全且人员资质合规",
+        "点评覆盖率是否达标",
+        "分级管理是否落实",
+        "麻精药品'五专'管理是否到位"
+      ]
+    },
+    {
+      "id": "site-visit-spot-1",
+      "name": "飞行检查-现场走访场景A",
+      "type": "现场走访",
+      "description": "手术室与ICU现场突击检查",
+      "estimated_duration_minutes": 60,
+      "target_departments": ["手术室", "急诊科", "ICU"],
+      "clause_categories": ["患者安全", "医疗质量"],
+      "inspection_areas": [
+        "手术室环境与设施",
+        "ICU监护设备状态",
+        "急救车与药品配置",
+        "危急值记录与处理流程"
+      ],
+      "check_points": [
+        "手术安全核查是否规范执行",
+        "危急值及时报告与处理",
+        "设备完好率与定期维护",
+        "急救药品效期与管理"
+      ]
+    },
+    {
+      "id": "site-visit-spot-2",
+      "name": "飞行检查-现场走访场景B",
+      "type": "现场走访",
+      "description": "院感防控现场实地检查",
+      "estimated_duration_minutes": 45,
+      "target_departments": ["院感科", "后勤保障部"],
+      "clause_categories": ["医院感染管理"],
+      "inspection_areas": [
+        "ICU和手术室空气净化系统",
+        "消毒供应中心CSSD",
+        "医疗废物暂存点",
+        "污水处理站"
+      ],
+      "check_points": [
+        "消毒隔离制度是否落实",
+        "消毒灭菌效果监测记录",
+        "医疗废物分类与交接记录",
+        "院感监测系统是否覆盖全院"
+      ]
+    },
+    {
+      "id": "site-visit-spot-3",
+      "name": "飞行检查-现场走访场景C",
+      "type": "现场走访",
+      "description": "信息科机房与网络安全现场检查",
+      "estimated_duration_minutes": 40,
+      "target_departments": ["信息科"],
+      "clause_categories": ["信息系统"],
+      "inspection_areas": [
+        "中心机房环境与设施",
+        "网络安全管理设备",
+        "数据备份与灾难恢复设备",
+        "等级保护建设材料"
+      ],
+      "check_points": [
+        "机房温湿度与消防设施",
+        "网络边界防护设备运行状态",
+        "数据备份机制与演练记录",
+        "等级保护测评报告有效期"
+      ]
+    },
+    {
+      "id": "interview-level-1",
+      "name": "等级评审-人员访谈场景A",
+      "type": "人员访谈",
+      "description": "医务科科长与质控专职人员访谈",
+      "estimated_duration_minutes": 30,
+      "target_departments": ["医务科"],
+      "interviewees": [
+        {"role": "医务科科长", "topics": ["医疗质量管理体系", "核心制度落实", "自查机制"]},
+        {"role": "质控办专职", "topics": ["病历质量控制", "单病种管理", "临床路径"]},
+        {"role": "医疗纠纷处理人员", "topics": ["患者安全预警", "不良事件报告"]}
+      ],
+      "key_questions": [
+        "医疗质量管理组织架构是怎样的？如何运作？",
+        "病历质量控制的具体措施和考核办法？",
+        "单病种质量控制指标有哪些？如何监测？",
+        "发生医疗安全不良事件时的处置流程？"
+      ]
+    },
+    {
+      "id": "interview-level-2",
+      "name": "等级评审-人员访谈场景B",
+      "type": "人员访谈",
+      "description": "护理部主任与护士长代表访谈",
+      "estimated_duration_minutes": 25,
+      "target_departments": ["护理部"],
+      "interviewees": [
+        {"role": "护理部主任", "topics": ["护理管理体系", "人力资源配置", "培训考核"]},
+        {"role": "护士长代表", "topics": ["分级护理制度", "护理核心制度执行", "护患沟通"]}
+      ],
+      "key_questions": [
+        "护理人员配置是否达标？床护比是多少？",
+        "分级护理制度如何落实？",
+        "护理查对制度执行情况如何？",
+        "护理人员继续教育是如何组织的？"
+      ]
+    },
+    {
+      "id": "interview-level-3",
+      "name": "等级评审-人员访谈场景C",
+      "type": "人员访谈",
+      "description": "信息科科长与系统管理员访谈",
+      "estimated_duration_minutes": 25,
+      "target_departments": ["信息科"],
+      "interviewees": [
+        {"role": "信息科科长", "topics": ["信息系统规划", "网络安全管理", "等级保护"]},
+        {"role": "系统管理员", "topics": ["日常运维", "故障处理", "数据备份"]}
+      ],
+      "key_questions": [
+        "医院信息系统整体规划是怎样的？",
+        "网络安全防护措施有哪些？如何保障数据安全？",
+        "系统故障时的应急预案是什么？",
+        "数据备份与灾难恢复演练多久进行一次？"
+      ]
+    }
+  ]
+}
